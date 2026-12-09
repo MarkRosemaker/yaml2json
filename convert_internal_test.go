@@ -13,6 +13,8 @@ func TestEncodeToJSON_Error(t *testing.T) {
 	t.Parallel()
 
 	t.Run("sequence node", func(t *testing.T) {
+		t.Parallel()
+
 		enc := jsontext.NewEncoder(io.Discard)
 		if err := enc.WriteToken(jsontext.BeginObject); err != nil {
 			t.Fatal(err)
@@ -33,6 +35,8 @@ func TestEncodeToJSON_Error(t *testing.T) {
 	})
 
 	t.Run("mapping node", func(t *testing.T) {
+		t.Parallel()
+
 		enc := jsontext.NewEncoder(io.Discard)
 		if err := enc.WriteToken(jsontext.BeginObject); err != nil {
 			t.Fatal(err)

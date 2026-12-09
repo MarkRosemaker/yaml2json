@@ -39,6 +39,8 @@ func TestToJSON_Error(t *testing.T) {
 	t.Parallel()
 
 	t.Run("invalid node kind", func(t *testing.T) {
+		t.Parallel()
+
 		if _, err := yaml2json.Convert(&yaml.Node{
 			Kind: yaml.SequenceNode,
 			Content: []*yaml.Node{
@@ -52,6 +54,8 @@ func TestToJSON_Error(t *testing.T) {
 	})
 
 	t.Run("doc with invalid num of content nodes", func(t *testing.T) {
+		t.Parallel()
+
 		if _, err := yaml2json.Convert(&yaml.Node{
 			Kind: yaml.DocumentNode,
 			Content: []*yaml.Node{
@@ -66,6 +70,8 @@ func TestToJSON_Error(t *testing.T) {
 	})
 
 	t.Run("unbalanced mapping node", func(t *testing.T) {
+		t.Parallel()
+
 		if _, err := yaml2json.Convert(&yaml.Node{
 			Kind: yaml.DocumentNode,
 			Content: []*yaml.Node{{
@@ -82,6 +88,8 @@ func TestToJSON_Error(t *testing.T) {
 	})
 
 	t.Run("even mapping child node fails", func(t *testing.T) {
+		t.Parallel()
+
 		if _, err := yaml2json.Convert(&yaml.Node{
 			Kind: yaml.MappingNode,
 			Content: []*yaml.Node{
@@ -96,6 +104,8 @@ func TestToJSON_Error(t *testing.T) {
 	})
 
 	t.Run("odd mapping child node fails", func(t *testing.T) {
+		t.Parallel()
+
 		if _, err := yaml2json.Convert(&yaml.Node{
 			Kind: yaml.MappingNode,
 			Content: []*yaml.Node{
