@@ -135,3 +135,21 @@ func equalJSON(t *testing.T, got, want jsontext.Value) {
 		t.Fatalf("got: %q, want: %q", got, want)
 	}
 }
+
+// TestToJSON_ScalarKeys: JSON's keys are strings, so a key YAML reads as a number, a boolean or null, such as an
+// unquoted response code, is written as its text.
+func TestToJSON_ScalarKeys(t *testing.T) {
+	t.Parallel()
+
+	n := &yaml.Node{}
+	if err := yaml.Unmarshal([]byte("responses:\n  200: ok\n  true: yes\n  null: z\n  1.5: x\n"), n); err != nil {
+		t.Fatal(err)
+	}
+
+	got, err := yaml2json.Convert(n)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	equalJSON(t, got, jsontext.Value(`{"responses":{"200":"ok","true":"yes","null":"z","1.5":"x"}}`))
+}
