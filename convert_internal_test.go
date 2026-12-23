@@ -9,7 +9,7 @@ import (
 	"gopkg.in/yaml.v3"
 )
 
-func TestEncodeToJSON_Error(t *testing.T) {
+func TestConverter_Error(t *testing.T) {
 	t.Parallel()
 
 	t.Run("sequence node", func(t *testing.T) {
@@ -21,7 +21,7 @@ func TestEncodeToJSON_Error(t *testing.T) {
 		}
 
 		synErr := &jsontext.SyntacticError{}
-		if err := encodeToJSON(enc, &yaml.Node{
+		if err := (&converter{enc: enc}).convert(&yaml.Node{
 			Kind: yaml.SequenceNode,
 		}); err == nil {
 			t.Fatal("expected error")
@@ -44,7 +44,7 @@ func TestEncodeToJSON_Error(t *testing.T) {
 
 		synErr := &jsontext.SyntacticError{}
 
-		if err := encodeToJSON(enc, &yaml.Node{
+		if err := (&converter{enc: enc}).convert(&yaml.Node{
 			Kind: yaml.MappingNode,
 		}); err == nil {
 			t.Fatal("expected error")
